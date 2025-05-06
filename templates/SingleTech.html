@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <link rel="stylesheet" href="../static/style.css"/>
+    <h1>{{ product.name }}</h1>
+    <p>Price: {{ product.price / 100}}</p>
+    <p>{{ product.description }}</p>
+    <p>Environmental Impact: {{ product.impact }}</p>
+    <form method="POST" action="{{ url_for('singleProductPage', prodId=product.id) }}">
+        {{ addCart.hidden_tag() }}
+        {{ addCart.toAdd.label }} {{ addCart.toAdd(size=5, min=1, max=99) }}
+        {{ addCart.submit() }}
+    </form>
+    <img class = "large-image" src="{{ url_for('static', filename=product.image) }}"/>
+    <br>
+    <a href="{{ url_for('galleryPage') }}">
+        <button>Home</button>
+    </a>
+</body>
+</html>

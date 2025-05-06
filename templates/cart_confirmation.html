@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<link rel="stylesheet" href="{{url_for('static', filename='style.css')}}"/>
+<body>
+{% block content %}
+    <h1>{{ product.name }}</h1>
+    <p>Price: {{ product.price / 100 }}</p>
+    <p>{{ product.description }}</p>
+    {% if amount_added > 0 %}
+    <p>You added {{ amount_added }} {{ product.name }} to cart.</p>
+    {% else %}
+    <p>You removed {{ amount_added * -1 }} {{ product.name }} from cart</p>
+    {% endif %}
+{% endblock %}
+<a href="{{ url_for('galleryPage') }}">
+   <button>Home</button> 
+</a>
+<a href="{{ url_for('viewCart') }}">
+    <button>Cart</button>
+</a>
+
+</body>
+</html>

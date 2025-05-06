@@ -1,0 +1,27 @@
+.small-image {
+    width: 30%;
+    height: 30%;
+}
+
+body {
+    background-color: pink;
+}
+
+.large-image {
+    width: 50%;
+    height: auto;
+}
+
+.cart-icon {
+    height: 100%;
+    float:right;
+    
+}
+
+.bar {
+    width: 100%;
+    height: 10%;
+    float: left;
+    background-color: rgb(253, 151, 168);
+}
+

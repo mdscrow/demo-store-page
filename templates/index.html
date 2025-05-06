@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+
+<body></html>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
+    <div class="bar">
+        <h1>N64 Store!</h1> <a href="{{url_for('viewCart')}}"> <img class="cart-icon"
+                src="{{url_for('static', filename='add_to_cart.jpg')}}"></a>
+    </div>
+    <form method="POST" action="{{ url_for('galleryPage') }}">
+        {{ changeOrder.hidden_tag() }}
+        {{ changeOrder.attribute.label }} {{ changeOrder.attribute() }}
+        {{ changeOrder.order() }}
+        {{ changeOrder.submit() }}
+    </main></form>
+    <div>
+
+    </div>
+
+    <ul>
+        {% for prod in products %}
+        <a href="{{ url_for('singleProductPage', prodId=prod.id) }}">
+            {{ prod.name }} - ${{ prod.price / 100 }}
+                <br><img class="small-image" src="{{ url_for('static', filename=prod.image) }}" /><br>
+        </a>
+        <br>
+        <a href="{{ url_for('addSingleToCart', prodId=prod.id) }}">
+            <button>Add To Cart<br></button>
+            <br><br>
+            {% endfor %}</section>
+    </ul>
+</body>
+
+</html></li></a>

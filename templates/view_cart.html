@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+<link rel="stylesheet" href="{{url_for('static', filename='style.css')}}"/>
+
+<h1>Total Price: ${{ total_price / 100 }}</h2>
+
+{% for item in session['cart'] %}  
+{% if item > 0 %}
+<a href="{{ url_for('singleProductPage', prodId=prods[loop.index0].id) }}">
+    {{ prods[loop.index0].name }} - ${{ prods[loop.index0].price / 100 }}
+        <br><img class = "small-image" src="{{ url_for('static', filename=prods[loop.index0].image) }}"/>
+    </a>
+<p>In Cart: {{ item }}
+<br>Cost: {{ prods[loop.index0].price*item/100 }}</p>
+<a href="{{ url_for('removeFromCart',prodId=prods[loop.index0].id) }}">
+    <button>Remove</button>
+</a>
+<br><br>
+{% endif %}
+{% endfor %}
+<a href="{{ url_for('galleryPage') }}">
+    <button>Home</button>
+</a>
+
+{% if total_price > 0 %}
+<a href="{{ url_for('checkout') }}">
+    <button>Checkout</button>
+</a>
+{% endif %}
+
+</body>
+</html>
