@@ -15,14 +15,20 @@
     </div>    
 
     <div id="checkout-box">
-
+        <form method="POST" action="{{ url_for('checkout') }}">
+            {{ submitCardDetails.hidden_tag() }}
+            {{ submitCardDetails.cardNumber.label }} {{ submitCardDetails.cardNumber() }}
+            {{ submitCardDetails.cvc.label }}{{ submitCardDetails.cvc() }}
+            {{ submitCardDetails.submit() }}
+        </form>    
     </div>
     
-    </body>
+
     {% else %}
     Error: Nothing in Cart <br>
     <a href="{{ url_for('galleryPage') }}">
         <button>Take me home</button> 
-     </a>
+    </a>
     {% endif %}
+</body>
 </html>

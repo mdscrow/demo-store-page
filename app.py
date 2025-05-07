@@ -1,6 +1,6 @@
 from flask import Flask, render_template, session
 from flask_wtf import FlaskForm
-from wtforms import IntegerField, SubmitField, SelectField
+from wtforms import IntegerField, SubmitField, SelectField, TextAreaField
 from wtforms.validators import DataRequired
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import asc, desc #these need to be imported from normal sqlalchemy
@@ -27,6 +27,11 @@ class ChangeOrder(FlaskForm):
     attribute = SelectField('Sort by', choices=[('name','Alphabetical'),('price','Price'),('impact','Environmental Impact')])
     order = SelectField('Order', choices=[('asc', 'Ascending'),('desc', 'Descending')])
     submit = SubmitField('Sort')
+
+class SubmitCardDetails(FlaskForm):
+    cardNumber = TextAreaField('Card Number')
+    cvc = IntegerField('CVC')
+    submit = SubmitField('Confirm')
 
 def getTotalPrice(products):
     total_price = 0
@@ -87,11 +92,12 @@ def viewCart():
     total_price = getTotalPrice(products)
     return render_template('view_cart.html', prods = products, total_price = total_price )
 
-@app.route("/checkout")
+@app.route("/checkout", methods=['GET','POST']) 
 def checkout():
     products = Product.query.all()
+    form = SubmitCardDetails()
     total_price = getTotalPrice(products)
-    return render_template('checkout.html', products = products, total_price = total_price)
+    return render_template('checkout.html', products = products, total_price = total_price, submitCardDetails = form)
 
 if __name__ == '__main__':
     app.run(debug=True)
