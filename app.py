@@ -1,6 +1,6 @@
 from flask import Flask, render_template, session
 from flask_wtf import FlaskForm
-from wtforms import IntegerField, SubmitField, SelectField, TextAreaField
+from wtforms import IntegerField, SubmitField, SelectField, StringField
 from wtforms.validators import DataRequired
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import asc, desc #these need to be imported from normal sqlalchemy
@@ -29,7 +29,7 @@ class ChangeOrder(FlaskForm):
     submit = SubmitField('Sort')
 
 class SubmitCardDetails(FlaskForm):
-    cardNumber = TextAreaField('Card Number')
+    cardNumber = StringField('Card Number')
     cvc = IntegerField('CVC')
     submit = SubmitField('Confirm')
 
@@ -97,7 +97,28 @@ def checkout():
     products = Product.query.all()
     form = SubmitCardDetails()
     total_price = getTotalPrice(products)
-    return render_template('checkout.html', products = products, total_price = total_price, submitCardDetails = form)
+    if form.validate_on_submit():
+        #validation code
+        valid_count = 0
+        for char in form.cardNumber.data: #goes character by character through the string returned, saves casting, removing dashes and spaces
+            if char in ['1','2','3','4','5','6','7','8','9','0']: #if character is a number
+                valid_count += 1
+            elif char not in ['-',' ']: #ignores dashes and spaces
+                return render_template('checkout.html', products = products, total_price = total_price, submitCardDetails = form, isInvalid=True)
+        if valid_count == 16:
+            #confirmed
+            pass
+        else: 
+            return render_template('checkout.html', products = products, total_price = total_price, submitCardDetails = form, isInvalid=True)
+
+
+
+
+
+
+    else:
+        return render_template('checkout.html', products = products, total_price = total_price, submitCardDetails = form, isInvalid=False)
+        
 
 if __name__ == '__main__':
     app.run(debug=True)

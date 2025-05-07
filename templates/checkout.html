@@ -18,11 +18,14 @@
         <form method="POST" action="{{ url_for('checkout') }}">
             {{ submitCardDetails.hidden_tag() }}
             {{ submitCardDetails.cardNumber.label }} {{ submitCardDetails.cardNumber() }}
-            {{ submitCardDetails.cvc.label }}{{ submitCardDetails.cvc() }}
+            {{ submitCardDetails.cvc.label }} {{ submitCardDetails.cvc(min=0, max=999) }}
             {{ submitCardDetails.submit() }}
         </form>    
     </div>
-    
+
+    {% if isInvalid %}
+    <p id="invalid-message">Invalid Card Details, please enter your card details again correctly.</p>
+    {% endif %}
 
     {% else %}
     Error: Nothing in Cart <br>
