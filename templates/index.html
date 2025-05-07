@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html>
 
+<head><div class="bar">
+    <a href="{{ url_for('galleryPage') }}"> <div id="bar-title"><h1>Nintendo Sixty-Store</h1></div></a>
+    <a href="{{url_for('viewCart')}}"> 
+        <img id="cart-icon"src="{{url_for('static', filename='add_to_cart.jpg')}}"></a>
+</div></head>
 <body>
     <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
-    <div class="bar">
-        <h1 id="bar-title">Nintendo Sixty-Store</h1> <a href="{{url_for('viewCart')}}"> <img class="cart-icon"
-                src="{{url_for('static', filename='add_to_cart.jpg')}}"></a>
-    </div>
+
     <form method="POST" action="{{ url_for('galleryPage') }}">
         {{ changeOrder.hidden_tag() }}
         {{ changeOrder.attribute() }}

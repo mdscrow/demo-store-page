@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html>
     <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
+    <head><div class="bar">
+        <a href="{{ url_for('galleryPage') }}"> <div id="bar-title"><h1>Nintendo Sixty-Store</h1></div></a>
+        <a href="{{url_for('viewCart')}}"> 
+            <img id="cart-icon"src="{{url_for('static', filename='add_to_cart.jpg')}}"></a>
+    </div></head>
     <body>
         {% if total_price > 0 %}
     <div id="receipt">

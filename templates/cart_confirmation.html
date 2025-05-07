@@ -2,6 +2,11 @@
 <html>
 <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}"/>
 <script src="{{ url_for('static', filename='script.js') }}"></script>
+<head><div class="bar">
+    <a href="{{ url_for('galleryPage') }}"> <div id="bar-title"><h1>Nintendo Sixty-Store</h1></div></a>
+    <a href="{{url_for('viewCart')}}"> 
+        <img id="cart-icon"src="{{url_for('static', filename='add_to_cart.jpg')}}"></a>
+</div></head>
 <body>
 {% block content %}
     <h1>{{ product.name }}</h1>
