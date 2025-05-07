@@ -7,12 +7,12 @@
 }
 
 body {
-    background-image: url('./wdw_skybox.jpg');
+    background-color: #329900; /* N64 Green, Its unconventional but it matches the theme! */
 }
 
 .large-image {
     width: 50%;
-    height: auto;
+    aspect-ratio: 3 / 2;
 }
 
 .cart-icon {
