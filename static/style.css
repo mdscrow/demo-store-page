@@ -77,3 +77,15 @@ body {
     object-fit: cover;
     background-color:  	#e5e5e5;
 }
+
+#receipt {
+    width: 30%;
+    padding:0.1%;
+    margin-right: 1%;
+    margin-bottom:2%;
+    float: left;
+    border: 3px solid black;
+    border-radius: 1%;
+    object-fit: cover;
+    background-color:  	#e5e5e5;
+}

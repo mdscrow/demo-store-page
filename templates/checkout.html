@@ -9,14 +9,15 @@
     <body>
         {% if total_price > 0 %}
     <div id="receipt">
+        Your Cart: 
         <ul>
             {% for item in session['cart'] %}
             {% if item > 0 %}
             <li> {{ products[loop.index0].name }} x{{ item }}</li>
             {% endif %}
             {% endfor %}
-            Total Price: ${{ total_price/100 }}
         </ul>
+        Total Price: ${{ total_price/100 }}
     </div>    
 
     <div id="checkout-box">

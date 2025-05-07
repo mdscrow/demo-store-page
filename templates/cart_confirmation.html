@@ -8,6 +8,7 @@
         <img id="cart-icon"src="{{url_for('static', filename='add_to_cart.jpg')}}"></a>
 </div></head>
 <body>
+<div id="card-big"> 
 {% block content %}
     <h1>{{ product.name }}</h1>
     <p>Price: {{ product.price / 100 }}</p>
@@ -24,6 +25,6 @@
 <a href="{{ url_for('viewCart') }}">
     <button>Cart</button>
 </a>
-
+</div>
 </body>
 </html>
