@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}"/>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
 <body>
 {% block content %}
     <h1>{{ product.name }}</h1>
