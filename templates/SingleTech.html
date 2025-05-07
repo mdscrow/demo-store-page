@@ -7,6 +7,7 @@
     </div></head>
 <body>
     <link rel="stylesheet" href="../static/style.css"/>
+    <div id = 'card-big'>
     <h1>{{ product.name }}</h1>
     <p>Price: {{ product.price / 100}}</p>
     <p>{{ product.description }}</p>
@@ -16,7 +17,9 @@
         {{ addCart.toAdd.label }} {{ addCart.toAdd(size=5, min=1, max=99) }}
         {{ addCart.submit() }}
     </form>
-    <img class = "large-image" src="{{ url_for('static', filename=product.image) }}"/>
     <br>
+    <img id = "large-image" src="{{ url_for('static', filename=product.image) }}"/>
+    <br>
+</div>
 </body>
 </html>

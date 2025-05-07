@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
-
-<head><div class="bar">
-    <a href="{{ url_for('galleryPage') }}"> <div id="bar-title"><h1>Nintendo Sixty-Store</h1></div></a>
-    <a href="{{url_for('viewCart')}}"> 
-        <img id="cart-icon"src="{{url_for('static', filename='add_to_cart.jpg')}}"></a>
-</div></head>
-<body>
+    
+    <head><div class="bar">
+        <a href="{{ url_for('galleryPage') }}"> <div id="bar-title"><h1>Nintendo Sixty-Store</h1></div></a>
+        <a href="{{url_for('viewCart')}}"> 
+            <img id="cart-icon"src="{{url_for('static', filename='add_to_cart.jpg')}}"></a>
+        </div></head>
+        <body>
     <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
 
     <form method="POST" action="{{ url_for('galleryPage') }}">
@@ -28,9 +28,11 @@
         </a>
         <a href="{{ url_for('addSingleToCart', prodId=prod.id) }}">
             <button class="add-to-cart">Add To Cart<br></button>
-        </div>
-            {% endfor %}
+        </a>
+        <p class="description" data-id="{{ prod.id }}"></p>
+    </div>
+    {% endfor %}
     </div>
 </body>
 
-</html></li></a>
+</html>

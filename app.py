@@ -1,4 +1,4 @@
-from flask import Flask, render_template, session
+from flask import Flask, render_template, session, request, jsonify
 from flask_wtf import FlaskForm
 from wtforms import IntegerField, SubmitField, SelectField, StringField
 from wtforms.validators import DataRequired
@@ -117,12 +117,6 @@ def checkout():
             return render_template('checkout_confirmation.html')
         else: 
             return render_template('checkout.html', products = products, total_price = total_price, submitCardDetails = form, isInvalid=True)
-
-
-
-
-
-
     else:
         return render_template('checkout.html', products = products, total_price = total_price, submitCardDetails = form, isInvalid=False)
         

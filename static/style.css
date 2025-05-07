@@ -10,9 +10,11 @@ body {
     background-color: #329900; /* N64 Green, Its unconventional but it matches the theme! */
 }
 
-.large-image {
-    width: 50%;
+#large-image {
+    width: 80%;
     aspect-ratio: 3 / 2;
+    margin-left: 10%;
+    border: 3px black solid;
 }
 
 #cart-icon {
@@ -63,4 +65,15 @@ body {
 #card-container {
     size: 100%;
     justify-content: center;
+}
+
+#card-big {
+    width: 70%;
+    padding:0.1%;
+    aspect-ratio: 3 / 2;
+    margin:auto;
+    border: 5px solid black;
+    border-radius: 1%;
+    object-fit: cover;
+    background-color:  	#e5e5e5;
 }
