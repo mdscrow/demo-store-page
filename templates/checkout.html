@@ -18,7 +18,8 @@
         <form method="POST" action="{{ url_for('checkout') }}">
             {{ submitCardDetails.hidden_tag() }}
             {{ submitCardDetails.cardNumber.label }} {{ submitCardDetails.cardNumber() }}
-            {{ submitCardDetails.cvc.label }} {{ submitCardDetails.cvc(min=0, max=999) }}
+            {{ submitCardDetails.cvc.label }} {{ submitCardDetails.cvc(min=0, max=999) }}<br>
+            Expiry Date: {{ submitCardDetails.month(min=1, max=12) }} / {{ submitCardDetails.year(min=00,max=99) }} <br><br>
             {{ submitCardDetails.submit() }}
         </form>    
     </div>

@@ -31,6 +31,8 @@ class ChangeOrder(FlaskForm):
 class SubmitCardDetails(FlaskForm):
     cardNumber = StringField('Card Number')
     cvc = IntegerField('CVC')
+    month = IntegerField('MM')
+    year = IntegerField('YY')
     submit = SubmitField('Confirm')
 
 def getTotalPrice(products):
@@ -98,7 +100,7 @@ def checkout():
     form = SubmitCardDetails()
     total_price = getTotalPrice(products)
     if form.validate_on_submit():
-        #validation code
+        #validation of card
         valid_count = 0
         for char in form.cardNumber.data: #goes character by character through the string returned, saves casting, removing dashes and spaces
             if char in ['1','2','3','4','5','6','7','8','9','0']: #if character is a number
@@ -107,7 +109,7 @@ def checkout():
                 return render_template('checkout.html', products = products, total_price = total_price, submitCardDetails = form, isInvalid=True)
         if valid_count == 16:
             #confirmed
-            pass
+            return render_template('checkout_confirmation.html')
         else: 
             return render_template('checkout.html', products = products, total_price = total_price, submitCardDetails = form, isInvalid=True)
 
