@@ -109,6 +109,11 @@ def checkout():
                 return render_template('checkout.html', products = products, total_price = total_price, submitCardDetails = form, isInvalid=True)
         if valid_count == 16:
             #confirmed
+            
+            #clear cart
+            session['cart'] = [0]*len(products)
+
+            #confirmation page
             return render_template('checkout_confirmation.html')
         else: 
             return render_template('checkout.html', products = products, total_price = total_price, submitCardDetails = form, isInvalid=True)
