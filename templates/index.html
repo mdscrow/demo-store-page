@@ -23,7 +23,8 @@
         {% for prod in products %}
         <div class="card">
         <a href="{{ url_for('singleProductPage', prodId=prod.id) }}">
-            {{ prod.name }} - ${{ prod.price / 100 }}
+            {{ prod.name }} - ${{ prod.price / 100 }}<br>
+            EF: {{ prod.impact }}
                 <br><img class="card-image" src="{{ url_for('static', filename=prod.image) }}" />
         </a>
         <a href="{{ url_for('addSingleToCart', prodId=prod.id) }}">
